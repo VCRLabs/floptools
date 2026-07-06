@@ -10,6 +10,8 @@ import (
 	"floptools/fat"
 )
 
+var version = "dev"
+
 func main() {
 	if len(os.Args) < 2 {
 		printUsage()
@@ -26,7 +28,7 @@ func main() {
 	case "help", "--help", "-h":
 		printUsage()
 	case "version":
-		fmt.Println("floptool v1.0.0")
+		fmt.Println("floptool " + version)
 	default:
 		fmt.Fprintf(os.Stderr, "Unknown command: %s\n\n", os.Args[1])
 		printUsage()
